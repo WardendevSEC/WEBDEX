@@ -1,4 +1,5 @@
-
+[Qwen_html_20261211_9o0t7pspw.html](https://github.com/user-attachments/files/36201922/Qwen_html_20261211_9o0t7pspw.html)
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -21,6 +22,8 @@
     --modal-bg: #f5f5f0;
     --modal-overlay: rgba(0,0,0,0.4);
     --base-font-size: 17px;
+    --thought-bg: #f0f0eb;
+    --thought-border: #d0d0c8;
   }
   body.dark-theme {
     --bg: #141414;
@@ -38,6 +41,8 @@
     --empty: #6a6a62;
     --modal-bg: #1a1a1a;
     --modal-overlay: rgba(0,0,0,0.7);
+    --thought-bg: #1a1a1a;
+    --thought-border: #2a2a2a;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -77,11 +82,7 @@
     cursor: pointer;
   }
   .new-chat:hover { opacity: 0.8; }
-  .chat-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 10px;
-  }
+  .chat-list { flex: 1; overflow-y: auto; padding: 10px; }
   .chat-item {
     padding: 10px;
     margin-bottom: 5px;
@@ -96,12 +97,7 @@
   .chat-item:hover { border-color: var(--border); background: var(--user-bubble); }
   .chat-item.active { border: 1px solid var(--accent); background: var(--input-bg); font-weight: bold; }
   
-  .main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
+  .main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
   .topbar {
     padding: 20px;
     border-bottom: 1px solid var(--border);
@@ -111,15 +107,8 @@
     align-items: center;
     background: var(--input-bg);
   }
-  .topbar-left {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-  .model-selector {
-    display: flex;
-    gap: 10px;
-  }
+  .topbar-left { display: flex; align-items: center; gap: 20px; }
+  .model-selector { display: flex; gap: 10px; }
   .model-btn {
     background: var(--input-bg);
     border: 1px solid var(--border);
@@ -132,10 +121,7 @@
   .model-btn:hover { opacity: 0.8; }
   .model-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
   
-  .topbar-right {
-    display: flex;
-    gap: 10px;
-  }
+  .topbar-right { display: flex; gap: 10px; }
   .topbar-btn {
     background: var(--input-bg);
     border: 1px solid var(--border);
@@ -147,21 +133,14 @@
   }
   .topbar-btn:hover { opacity: 0.8; }
 
-  .messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 30px;
-    background: var(--bg);
-  }
+  .messages { flex: 1; overflow-y: auto; padding: 30px; background: var(--bg); }
   .msg {
     max-width: 900px;
     margin: 0 auto 30px auto;
     line-height: 1.6;
     font-size: var(--base-font-size);
   }
-  .msg.user {
-    text-align: right;
-  }
+  .msg.user { text-align: right; }
   .msg.user .bubble {
     display: inline-block;
     padding: 12px 18px;
@@ -176,11 +155,7 @@
     color: var(--label);
     letter-spacing: 1px;
   }
-  .msg.bot .body {
-    white-space: pre-wrap;
-    word-wrap: break-word;
-    color: var(--text);
-  }
+  .msg.bot .body { white-space: pre-wrap; word-wrap: break-word; color: var(--text); }
   
   .cursor {
     display: inline-block;
@@ -199,11 +174,7 @@
     border-top: 1px dashed var(--border);
     font-size: 14px;
   }
-  .sources .s-title {
-    font-weight: bold;
-    margin-bottom: 10px;
-    color: var(--label);
-  }
+  .sources .s-title { font-weight: bold; margin-bottom: 10px; color: var(--label); }
   .sources a {
     display: block;
     color: var(--link);
@@ -212,17 +183,44 @@
   }
   .sources a:hover { background: var(--user-bubble); text-decoration: none; }
 
-  .input-area {
-    border-top: 1px solid var(--border);
-    padding: 20px;
-    background: var(--input-bg);
-  }
-  .input-wrap {
-    max-width: 900px;
-    margin: 0 auto;
+  /* === КНОПКИ ДЕЙСТВИЙ (КОПИРОВАТЬ, ЛАЙК, ДИЗЛАЙК) === */
+  .actions {
     display: flex;
-    gap: 10px;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
   }
+  .action-btn {
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s;
+  }
+  .action-btn:hover {
+    background: var(--user-bubble);
+    border-color: var(--accent);
+  }
+  .action-btn.active {
+    background: var(--accent);
+    color: var(--accent-text);
+    border-color: var(--accent);
+  }
+  .action-btn.copied {
+    background: #4a7a4a;
+    color: #fff;
+    border-color: #4a7a4a;
+  }
+
+  .input-area { border-top: 1px solid var(--border); padding: 20px; background: var(--input-bg); }
+  .input-wrap { max-width: 900px; margin: 0 auto; display: flex; gap: 10px; }
   .input-wrap input {
     flex: 1;
     background: var(--input-bg);
@@ -262,28 +260,134 @@
   .thinking-indicator {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 20px;
     padding: 15px 0;
+    animation: fadeIn 0.4s ease-out;
   }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .thinking-stage {
+    position: relative;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 400px;
+  }
+
   .thinking-symbol {
-    font-size: 28px;
+    font-size: 34px;
     color: var(--accent);
-    animation: thinkSpin 2s ease-in-out infinite, thinkPulse 1.5s ease-in-out infinite;
     display: inline-block;
+    animation: flip3d 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    transform-style: preserve-3d;
   }
-  @keyframes thinkSpin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+  @keyframes flip3d {
+    0%   { transform: rotateY(0deg) scale(1); opacity: 1; }
+    20%  { transform: rotateY(90deg) scale(0.85); opacity: 0.4; }
+    40%  { transform: rotateY(180deg) scale(1); opacity: 1; }
+    60%  { transform: rotateY(270deg) scale(0.85); opacity: 0.4; }
+    80%  { transform: rotateY(360deg) scale(1); opacity: 1; }
+    100% { transform: rotateY(360deg) scale(1); opacity: 1; }
   }
-  @keyframes thinkPulse {
-    0%, 100% { transform: scale(1); opacity: 0.6; }
-    50% { transform: scale(1.3); opacity: 1; }
+
+  .spark {
+    position: absolute;
+    font-size: 12px;
+    color: var(--accent);
+    opacity: 0;
+    pointer-events: none;
+    top: 50%;
+    left: 50%;
+    margin: -6px 0 0 -6px;
   }
+  .spark-1 { animation: sparkUpRight 2.4s ease-out infinite; }
+  .spark-2 { animation: sparkUpLeft 2.4s ease-out infinite; animation-delay: 0.6s; }
+  .spark-3 { animation: sparkDownRight 2.4s ease-out infinite; animation-delay: 1.2s; }
+  .spark-4 { animation: sparkDownLeft 2.4s ease-out infinite; animation-delay: 1.8s; }
+
+  @keyframes sparkUpRight {
+    0%   { transform: translate(0, 0) scale(0); opacity: 0; }
+    15%  { opacity: 1; transform: translate(10px, -10px) scale(1); }
+    100% { transform: translate(35px, -35px) scale(0); opacity: 0; }
+  }
+  @keyframes sparkUpLeft {
+    0%   { transform: translate(0, 0) scale(0); opacity: 0; }
+    15%  { opacity: 1; transform: translate(-10px, -10px) scale(1); }
+    100% { transform: translate(-35px, -35px) scale(0); opacity: 0; }
+  }
+  @keyframes sparkDownRight {
+    0%   { transform: translate(0, 0) scale(0); opacity: 0; }
+    15%  { opacity: 1; transform: translate(10px, 10px) scale(1); }
+    100% { transform: translate(35px, 35px) scale(0); opacity: 0; }
+  }
+  @keyframes sparkDownLeft {
+    0%   { transform: translate(0, 0) scale(0); opacity: 0; }
+    15%  { opacity: 1; transform: translate(-10px, 10px) scale(1); }
+    100% { transform: translate(-35px, 35px) scale(0); opacity: 0; }
+  }
+
   .thinking-text {
-    font-size: 14px;
+    font-size: 15px;
     color: var(--label);
     font-style: italic;
     letter-spacing: 1px;
+  }
+
+  .thinking-dots::after {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    text-align: left;
+    animation: dots 1.5s steps(4, end) infinite;
+  }
+  @keyframes dots {
+    0%   { content: ''; }
+    25%  { content: '.'; }
+    50%  { content: '..'; }
+    75%  { content: '...'; }
+    100% { content: ''; }
+  }
+
+  /* === ПОТОК МЫСЛЕЙ === */
+  .thoughts-container {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--thought-bg);
+    border: 1px solid var(--thought-border);
+    border-radius: 2px;
+    max-height: 200px;
+    overflow-y: auto;
+  }
+  .thoughts-title {
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--label);
+    margin-bottom: 10px;
+  }
+  .thought-item {
+    font-size: 13px;
+    color: var(--text);
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--border);
+    opacity: 0;
+    animation: thoughtAppear 0.4s ease-out forwards;
+    font-style: italic;
+  }
+  .thought-item:last-child { border-bottom: none; }
+  .thought-item::before {
+    content: '→ ';
+    color: var(--label);
+  }
+  @keyframes thoughtAppear {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
   }
 
   /* === МОДАЛЬНОЕ ОКНО НАСТРОЕК === */
@@ -316,11 +420,7 @@
     padding-bottom: 15px;
     border-bottom: 1px solid var(--border);
   }
-  .modal-title {
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 1px;
-  }
+  .modal-title { font-size: 22px; font-weight: bold; letter-spacing: 1px; }
   .modal-close {
     background: none;
     border: none;
@@ -332,9 +432,7 @@
   }
   .modal-close:hover { opacity: 0.6; }
 
-  .settings-section {
-    margin-bottom: 25px;
-  }
+  .settings-section { margin-bottom: 25px; }
   .settings-section-title {
     font-size: 14px;
     font-weight: bold;
@@ -366,10 +464,7 @@
   .size-btn:hover { opacity: 0.8; }
   .size-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 
-  .theme-toggle {
-    display: flex;
-    gap: 5px;
-  }
+  .theme-toggle { display: flex; gap: 5px; }
   .theme-btn {
     background: var(--input-bg);
     border: 1px solid var(--border);
@@ -413,31 +508,11 @@
     font-size: 12px;
   }
   .chat-manage-del:hover { background: var(--accent); color: var(--accent-text); }
-  .no-chats {
-    text-align: center;
-    color: var(--empty);
-    padding: 20px;
-    font-style: italic;
-  }
+  .no-chats { text-align: center; color: var(--empty); padding: 20px; font-style: italic; }
 
-  .censorship-box {
-    border: 1px solid var(--border);
-    padding: 15px;
-    margin-top: 10px;
-  }
-  .censorship-status {
-    font-size: 14px;
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .status-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #4a7a4a;
-  }
+  .censorship-box { border: 1px solid var(--border); padding: 15px; margin-top: 10px; }
+  .censorship-status { font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .status-dot { width: 10px; height: 10px; border-radius: 50%; background: #4a7a4a; }
   .status-dot.off { background: #a04040; }
   .rules-text {
     font-size: 13px;
@@ -450,19 +525,8 @@
     margin: 10px 0;
     color: var(--label);
   }
-  .checkbox-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin: 12px 0;
-    font-size: 14px;
-  }
-  .checkbox-row input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    cursor: pointer;
-    accent-color: var(--accent);
-  }
+  .checkbox-row { display: flex; align-items: center; gap: 10px; margin: 12px 0; font-size: 14px; }
+  .checkbox-row input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent); }
   .censorship-btn {
     background: var(--accent);
     color: var(--accent-text);
@@ -474,7 +538,6 @@
     width: 100%;
   }
   .censorship-btn:hover { opacity: 0.85; }
-  .censorship-btn:disabled { opacity: 0.4; cursor: not-allowed; }
   .censorship-btn.danger { background: #a04040; border-color: #a04040; }
 </style>
 </head>
@@ -510,7 +573,6 @@
   </div>
 </main>
 
-<!-- МОДАЛКА НАСТРОЕК -->
 <div class="modal-overlay" id="settingsModal">
   <div class="modal">
     <div class="modal-header">
@@ -572,11 +634,12 @@
 const STORAGE_KEY = 'webdex_chats_v1';
 const CACHE_KEY = 'webdex_cache_v1';
 const SETTINGS_KEY = 'webdex_settings_v1';
+const REACTIONS_KEY = 'webdex_reactions_v1';
 let chats = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 let cache = JSON.parse(localStorage.getItem(CACHE_KEY) || '{}');
+let reactions = JSON.parse(localStorage.getItem(REACTIONS_KEY) || '{}');
 let currentChatId = null;
 let currentModel = '1.1';
-
 let settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{"theme":"light","fontSize":17,"censorship":true}');
 
 const $messages = document.getElementById('messages');
@@ -589,53 +652,30 @@ const $settingsBtn = document.getElementById('settingsBtn');
 const $modelBtns = document.querySelectorAll('.model-btn');
 
 function applySettings() {
-  if (settings.theme === 'dark') {
-    document.body.classList.add('dark-theme');
-  } else {
-    document.body.classList.remove('dark-theme');
-  }
+  if (settings.theme === 'dark') document.body.classList.add('dark-theme');
+  else document.body.classList.remove('dark-theme');
   document.documentElement.style.setProperty('--base-font-size', settings.fontSize + 'px');
-  document.querySelectorAll('.theme-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.theme === settings.theme);
-  });
-  document.querySelectorAll('.size-btn').forEach(b => {
-    b.classList.toggle('active', parseInt(b.dataset.size) === settings.fontSize);
-  });
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === settings.theme));
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.toggle('active', parseInt(b.dataset.size) === settings.fontSize));
   updateCensorshipUI();
 }
 
-function saveSettings() {
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
-}
+function saveSettings() { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); }
 
 document.querySelectorAll('.theme-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    settings.theme = btn.dataset.theme;
-    saveSettings();
-    applySettings();
-  });
+  btn.addEventListener('click', () => { settings.theme = btn.dataset.theme; saveSettings(); applySettings(); });
 });
-
 document.querySelectorAll('.size-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    settings.fontSize = parseInt(btn.dataset.size);
-    saveSettings();
-    applySettings();
-  });
+  btn.addEventListener('click', () => { settings.fontSize = parseInt(btn.dataset.size); saveSettings(); applySettings(); });
 });
 
 const $modal = document.getElementById('settingsModal');
 const $closeModal = document.getElementById('closeModal');
 const $chatManageList = document.getElementById('chatManageList');
 
-$settingsBtn.addEventListener('click', () => {
-  renderChatManageList();
-  $modal.classList.add('active');
-});
+$settingsBtn.addEventListener('click', () => { renderChatManageList(); $modal.classList.add('active'); });
 $closeModal.addEventListener('click', () => $modal.classList.remove('active'));
-$modal.addEventListener('click', (e) => {
-  if (e.target === $modal) $modal.classList.remove('active');
-});
+$modal.addEventListener('click', (e) => { if (e.target === $modal) $modal.classList.remove('active'); });
 
 function renderChatManageList() {
   $chatManageList.innerHTML = '';
@@ -646,10 +686,7 @@ function renderChatManageList() {
   chats.slice().reverse().forEach(c => {
     const item = document.createElement('div');
     item.className = 'chat-manage-item';
-    item.innerHTML = `
-      <span class="chat-manage-title">${escapeHtml(c.title || 'Новый чат')}</span>
-      <button class="chat-manage-del">Удалить</button>
-    `;
+    item.innerHTML = `<span class="chat-manage-title">${escapeHtml(c.title || 'Новый чат')}</span><button class="chat-manage-del">Удалить</button>`;
     item.querySelector('.chat-manage-del').addEventListener('click', () => {
       if (confirm('Удалить этот чат?')) {
         chats = chats.filter(x => x.id !== c.id);
@@ -657,10 +694,7 @@ function renderChatManageList() {
           currentChatId = chats.length ? chats[chats.length - 1].id : null;
           if (!currentChatId) newChat();
         }
-        save();
-        renderChatList();
-        renderMessages();
-        renderChatManageList();
+        save(); renderChatList(); renderMessages(); renderChatManageList();
       }
     });
     $chatManageList.appendChild(item);
@@ -688,26 +722,19 @@ function updateCensorshipUI() {
 
 $toggleCensorBtn.addEventListener('click', () => {
   if (settings.censorship) {
-    if (!$acceptRules.checked) {
-      alert('Сначала примите правила пользования, отметив чекбокс выше.');
-      return;
-    }
-    if (confirm('Вы уверены? Цензура будет отключена. Маты, политика, 18+ и насилие больше не будут блокироваться.')) {
-      settings.censorship = false;
-      saveSettings();
-      applySettings();
+    if (!$acceptRules.checked) { alert('Сначала примите правила пользования, отметив чекбокс выше.'); return; }
+    if (confirm('Вы уверены? Цензура будет отключена.')) {
+      settings.censorship = false; saveSettings(); applySettings();
     }
   } else {
-    settings.censorship = true;
-    $acceptRules.checked = false;
-    saveSettings();
-    applySettings();
+    settings.censorship = true; $acceptRules.checked = false; saveSettings(); applySettings();
   }
 });
 
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(chats)); }
 function saveCache() { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); }
+function saveReactions() { localStorage.setItem(REACTIONS_KEY, JSON.stringify(reactions)); }
 function currentChat() { return chats.find(c => c.id === currentChatId); }
 
 $modelBtns.forEach(btn => {
@@ -724,10 +751,7 @@ function renderChatList() {
     const div = document.createElement('div');
     div.className = 'chat-item' + (c.id === currentChatId ? ' active' : '');
     div.textContent = c.title || 'Новый чат';
-    div.onclick = () => {
-      currentChatId = c.id;
-      save(); renderChatList(); renderMessages();
-    };
+    div.onclick = () => { currentChatId = c.id; save(); renderChatList(); renderMessages(); };
     $chatList.appendChild(div);
   });
 }
@@ -739,10 +763,10 @@ function renderMessages() {
     $messages.innerHTML = '<div class="empty">WEBDEX AI готов к работе</div>';
     return;
   }
-  chat.messages.forEach(m => appendMessage(m.role, m.text, m.sources, false, m.model));
+  chat.messages.forEach(m => appendMessage(m.role, m.text, m.sources, false, m.model, m.msgId));
 }
 
-function appendMessage(role, text, sources = [], animate = false, model = null) {
+function appendMessage(role, text, sources = [], animate = false, model = null, msgId = null) {
   const div = document.createElement('div');
   div.className = 'msg ' + role;
 
@@ -761,10 +785,12 @@ function appendMessage(role, text, sources = [], animate = false, model = null) 
     if (animate) {
       typeText(body, text, () => {
         if (sources && sources.length) renderSources(div, sources);
+        if (msgId) renderActions(div, msgId, text);
       });
     } else {
       body.textContent = text;
       if (sources && sources.length) renderSources(div, sources);
+      if (msgId) renderActions(div, msgId, text);
     }
   }
 
@@ -784,6 +810,70 @@ function renderSources(container, sources) {
     wrap.appendChild(a);
   });
   container.appendChild(wrap);
+}
+
+// === КНОПКИ ДЕЙСТВИЙ ===
+function renderActions(container, msgId, text) {
+  const actions = document.createElement('div');
+  actions.className = 'actions';
+  
+  const copyBtn = document.createElement('button');
+  copyBtn.className = 'action-btn';
+  copyBtn.innerHTML = '📋 Копировать';
+  copyBtn.onclick = () => copyText(text, copyBtn);
+  
+  const likeBtn = document.createElement('button');
+  likeBtn.className = 'action-btn' + (reactions[msgId] === 'like' ? ' active' : '');
+  likeBtn.innerHTML = '👍 ' + (reactions[msgId + '_likes'] || 0);
+  likeBtn.onclick = () => toggleReaction(msgId, 'like', likeBtn, dislikeBtn);
+  
+  const dislikeBtn = document.createElement('button');
+  dislikeBtn.className = 'action-btn' + (reactions[msgId] === 'dislike' ? ' active' : '');
+  dislikeBtn.innerHTML = '👎 ' + (reactions[msgId + '_dislikes'] || 0);
+  dislikeBtn.onclick = () => toggleReaction(msgId, 'dislike', dislikeBtn, likeBtn);
+  
+  actions.appendChild(copyBtn);
+  actions.appendChild(likeBtn);
+  actions.appendChild(dislikeBtn);
+  container.appendChild(actions);
+}
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✓ Скопировано';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerHTML = '📋 Копировать';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function toggleReaction(msgId, type, btn, otherBtn) {
+  const current = reactions[msgId];
+  const likesKey = msgId + '_likes';
+  const dislikesKey = msgId + '_dislikes';
+  
+  if (current === type) {
+    // Убираем реакцию
+    reactions[msgId] = null;
+    reactions[type === 'like' ? likesKey : dislikesKey] = Math.max(0, (reactions[type === 'like' ? likesKey : dislikesKey] || 1) - 1);
+    btn.classList.remove('active');
+    btn.innerHTML = (type === 'like' ? '👍 ' : '👎 ') + (reactions[type === 'like' ? likesKey : dislikesKey] || 0);
+  } else {
+    // Меняем реакцию
+    if (current) {
+      reactions[current === 'like' ? likesKey : dislikesKey] = Math.max(0, (reactions[current === 'like' ? likesKey : dislikesKey] || 1) - 1);
+      otherBtn.classList.remove('active');
+      otherBtn.innerHTML = (current === 'like' ? '👍 ' : '👎 ') + (reactions[current === 'like' ? likesKey : dislikesKey] || 0);
+    }
+    reactions[msgId] = type;
+    reactions[type === 'like' ? likesKey : dislikesKey] = (reactions[type === 'like' ? likesKey : dislikesKey] || 0) + 1;
+    btn.classList.add('active');
+    btn.innerHTML = (type === 'like' ? '👍 ' : '👎 ') + (reactions[type === 'like' ? likesKey : dislikesKey] || 0);
+  }
+  
+  saveReactions();
 }
 
 function typeText(el, text, onDone) {
@@ -812,7 +902,7 @@ function escapeHtml(s) {
   }[c]));
 }
 
-// === АНИМАЦИЯ РАЗДУМЫВАНИЯ ===
+// === АНИМАЦИЯ РАЗДУМЫВАНИЯ + ПОТОК МЫСЛЕЙ ===
 function showThinking() {
   const thinking = document.createElement('div');
   thinking.className = 'msg bot';
@@ -820,13 +910,33 @@ function showThinking() {
   thinking.innerHTML = `
     <div class="label">— WEBDEX AI ${currentModel} —</div>
     <div class="thinking-indicator">
-      <span class="thinking-symbol">✴︎</span>
-      <span class="thinking-text">Раздумываю...</span>
+      <div class="thinking-stage">
+        <span class="thinking-symbol">✴︎</span>
+        <span class="spark spark-1">✦</span>
+        <span class="spark spark-2">✦</span>
+        <span class="spark spark-3">✦</span>
+        <span class="spark spark-4">✦</span>
+      </div>
+      <span class="thinking-text">Раздумываю<span class="thinking-dots"></span></span>
+    </div>
+    <div class="thoughts-container" id="thoughtsContainer">
+      <div class="thoughts-title">Поток мыслей</div>
     </div>
   `;
   $messages.appendChild(thinking);
   $messages.scrollTop = $messages.scrollHeight;
   return thinking;
+}
+
+function addThought(text) {
+  const container = document.getElementById('thoughtsContainer');
+  if (!container) return;
+  
+  const thought = document.createElement('div');
+  thought.className = 'thought-item';
+  thought.textContent = text;
+  container.appendChild(thought);
+  $messages.scrollTop = $messages.scrollHeight;
 }
 
 function removeThinking() {
@@ -945,9 +1055,7 @@ async function getAgenda() {
 
 async function searchWikipedia(query) {
   const cacheKey = `ru:${query}:${currentModel}`;
-  if (cache[cacheKey] && Date.now() - cache[cacheKey].time < 3600000) {
-    return cache[cacheKey].results;
-  }
+  if (cache[cacheKey] && Date.now() - cache[cacheKey].time < 3600000) return cache[cacheKey].results;
 
   try {
     const searchUrl = `https://ru.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=3&format=json&origin=*`;
@@ -1009,15 +1117,20 @@ async function sendQuery() {
     $input.value = '';
     $sendBtn.disabled = true;
     
-    const thinking = showThinking();
+    showThinking();
+    setTimeout(() => addThought('Проверяю запрос на безопасность...'), 200);
+    setTimeout(() => addThought('Обнаружены запрещённые ключевые слова'), 600);
+    setTimeout(() => addThought('Активирую протокол отказа'), 1000);
+    
     setTimeout(() => {
       removeThinking();
-      chat.messages.push({ role: 'bot', text: refusalMessage, model: currentModel });
+      const msgId = uid();
+      chat.messages.push({ role: 'bot', text: refusalMessage, model: currentModel, msgId });
       save();
-      appendMessage('bot', refusalMessage, [], true, currentModel);
+      appendMessage('bot', refusalMessage, [], true, currentModel, msgId);
       $sendBtn.disabled = false;
       $input.focus();
-    }, 800);
+    }, 1500);
     return;
   }
 
@@ -1034,36 +1147,52 @@ async function sendQuery() {
 
   const presetAnswer = checkPreset(text);
   if (presetAnswer) {
-    const thinking = showThinking();
+    showThinking();
+    setTimeout(() => addThought('Распознаю паттерн запроса...'), 200);
+    setTimeout(() => addThought('Найден подходящий пресет'), 500);
+    setTimeout(() => addThought('Формирую ответ'), 800);
+    
     setTimeout(() => {
       removeThinking();
-      chat.messages.push({ role: 'bot', text: presetAnswer, model: currentModel });
+      const msgId = uid();
+      chat.messages.push({ role: 'bot', text: presetAnswer, model: currentModel, msgId });
       save();
-      appendMessage('bot', presetAnswer, [], true, currentModel);
+      appendMessage('bot', presetAnswer, [], true, currentModel, msgId);
       $sendBtn.disabled = false;
       $input.focus();
-    }, 600);
+    }, 1200);
     return;
   }
 
-  const thinking = showThinking();
+  showThinking();
+  setTimeout(() => addThought('Анализирую запрос...'), 300);
+  setTimeout(() => addThought('Подключаюсь к Википедии...'), 700);
+  
   const results = await searchWikipedia(text);
-  removeThinking();
+  
+  setTimeout(() => addThought(`Найдено ${results.length} результатов`), 200);
+  setTimeout(() => addThought('Извлекаю ключевую информацию...'), 500);
+  setTimeout(() => addThought('Формирую ответ...'), 900);
+  
+  setTimeout(() => {
+    removeThinking();
+    
+    let answerText, sources;
+    if (!results.length) {
+      answerText = `По запросу "${text}" ничего не найдено. Попробуй переформулировать или нажми "Повестка дня" для новостей.`;
+      sources = [{title: 'Поиск', url: `https://ru.wikipedia.org/w/index.php?search=${encodeURIComponent(text)}`}];
+    } else {
+      answerText = results[0].text;
+      sources = results.map(r => r.source);
+    }
 
-  let answerText, sources;
-  if (!results.length) {
-    answerText = `По запросу "${text}" ничего не найдено. Попробуй переформулировать или нажми "Повестка дня" для новостей.`;
-    sources = [{title: 'Поиск', url: `https://ru.wikipedia.org/w/index.php?search=${encodeURIComponent(text)}`}];
-  } else {
-    answerText = results[0].text;
-    sources = results.map(r => r.source);
-  }
-
-  chat.messages.push({ role: 'bot', text: answerText, sources: sources, model: currentModel });
-  save();
-  appendMessage('bot', answerText, sources, true, currentModel);
-  $sendBtn.disabled = false;
-  $input.focus();
+    const msgId = uid();
+    chat.messages.push({ role: 'bot', text: answerText, sources: sources, model: currentModel, msgId });
+    save();
+    appendMessage('bot', answerText, sources, true, currentModel, msgId);
+    $sendBtn.disabled = false;
+    $input.focus();
+  }, 1400);
 }
 
 $agendaBtn.addEventListener('click', async () => {
@@ -1075,13 +1204,22 @@ $agendaBtn.addEventListener('click', async () => {
   if (chat.messages.length === 1) $messages.innerHTML = '';
   appendMessage('user', userText);
   
-  const thinking = showThinking();
-  const agenda = await getAgenda();
-  removeThinking();
+  showThinking();
+  setTimeout(() => addThought('Запрашиваю данные за сегодня...'), 300);
+  setTimeout(() => addThought('Получаю дату и погоду...'), 700);
   
-  chat.messages.push({ role: 'bot', text: agenda.text, sources: agenda.sources, model: currentModel });
-  save();
-  appendMessage('bot', agenda.text, agenda.sources, true, currentModel);
+  const agenda = await getAgenda();
+  
+  setTimeout(() => addThought('Формирую сводку...'), 200);
+  setTimeout(() => addThought('Готово!'), 600);
+  
+  setTimeout(() => {
+    removeThinking();
+    const msgId = uid();
+    chat.messages.push({ role: 'bot', text: agenda.text, sources: agenda.sources, model: currentModel, msgId });
+    save();
+    appendMessage('bot', agenda.text, agenda.sources, true, currentModel, msgId);
+  }, 1000);
 });
 
 function newChat() {
