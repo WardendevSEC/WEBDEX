@@ -1,4 +1,4 @@
-[Qwen_html_20261211_9o0t7pspw.html](https://github.com/user-attachments/files/36201922/Qwen_html_20261211_9o0t7pspw.html)
+[Uploading Qwen_html_20261211_9o0t7pspw.html…]()
 <!DOCTYPE html>
 <html lang="ru">
 <head>
