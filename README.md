@@ -550,11 +550,11 @@
 <main class="main">
   <div class="topbar">
     <div class="topbar-left">
-      <span>WEBDEX AI</span>
+      <span>Выбор модели</span>
       <div class="model-selector">
-        <button class="model-btn active" data-model="1.1">1.1</button>
-        <button class="model-btn" data-model="1.2">1.2</button>
-        <button class="model-btn" data-model="1.3">1.3</button>
+        <button class="model-btn active" data-model="1.1">WDAI 1.3 PRO</button>
+        <button class="model-btn" data-model="1.2">1.6 Lite</button>
+        <button class="model-btn" data-model="1.3">1.8 Preview</button>
       </div>
     </div>
     <div class="topbar-right">
